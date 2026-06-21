@@ -8,6 +8,7 @@
 </head>
 <body>
     <header>
+        <button id="theme-toggle">เปลี่ยนธีม (Toggle Theme)</button>
         <h1>สวัสดี! ฉันคือ ปัณณวัฒน์ สิทธิตัน</h1>
         <nav>
             <a href="#about">เกี่ยวกับฉัน</a>
@@ -19,13 +20,16 @@
 
     <main>
         <section id="about">
+            <img src="images/icon_1.png" alt="About Icon" class="section-icon">
             <h2>เกี่ยวกับฉัน</h2>
-            <img src="images/profile.jpg" alt="รูปโปรไฟล์ของฉัน" width="200">
-            <p>สวัสดีครับ ฉันชื่อ ปัณณวัฒน์ สิทธิตัน เป็นนักศึกษาวิศวกรรมซอฟต์แวร์ ครับ</p>
-            <p>ฉันสนใจในการเขียนโปรแกรมและต้องการเป็นนักพัฒนาเว็บไซต์ในอนาคต</p>
+            <img src="images/profile.jpg" alt="รูปโปรไฟล์ของฉัน" width="150" style="border: 2px solid #808080; float: left; margin-right: 15px;">
+            <p>สวัสดีครับ ผมชื่อ ปัณณวัฒน์ สิทธิตัน เป็นนักศึกษาวิศวกรรมซอฟต์แวร์ ครับ</p>
+            <p>ผมสนใจในการเขียนโปรแกรมและต้องการเป็นนักพัฒนาเว็บไซต์ในอนาคต</p>
+            <div style="clear: both;"></div>
         </section>
 
         <section id="education">
+            <img src="images/icon_2.png" alt="Education Icon" class="section-icon">
             <h2>การศึกษา</h2>
             <h3>ปัจจุบัน</h3>
             <ul>
@@ -34,9 +38,11 @@
                 <li><strong>สาขา:</strong> วิศวกรรมซอฟต์แวร์</li>
                 <li><strong>ชั้นปีที่:</strong> 2</li>
             </ul>
+            <div style="clear: both;"></div>
         </section>
 
         <section id="hobbies">
+            <img src="images/icon_3.png" alt="Hobbies Icon" class="section-icon">
             <h2>งานอดิเรกและความสนใจ</h2>
             <h3>สิ่งที่ฉันชอบทำ:</h3>
             <ol>
@@ -53,9 +59,11 @@
                 <li>JavaScript</li>
                 <li>Python (ยังเริ่มต้น)</li>
             </ul>
+            <div style="clear: both;"></div>
         </section>
 
         <section id="contact">
+            <img src="images/icon_4.png" alt="Contact Icon" class="section-icon">
             <h2>ติดต่อฉัน</h2>
             <p>หากต้องการติดต่อ สามารถติดต่อได้ที่:</p>
             <ul>
@@ -63,11 +71,52 @@
                 <li><strong>เฟซบุ๊ก:</strong> <a href="https://www.facebook.com/UnPhonebeem" target="_blank">facebook.com/UnPhonebeem</a></li>
                 <li><strong>Line ID:</strong> Beemmlg</li>
             </ul>
+            <div style="clear: both;"></div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2024 ปัณณวัฒน์ สิทธิตัน. สร้างด้วย HTML5</p>
+        <p>&copy; 2026 ปัณณวัฒน์ สิทธิตัน. สร้างด้วย HTML5</p>
     </footer>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const profileImg = document.querySelector('img[alt="รูปโปรไฟล์ของฉัน"]');
+
+        function updateProfileImage(isDark) {
+            if (isDark) {
+                profileImg.src = 'images/ps1_pro.png';
+            } else {
+                profileImg.src = 'images/profile.jpg';
+            }
+        }
+
+        // ตรวจสอบธีมของระบบ
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+        // ตั้งค่าเริ่มต้นตามระบบ
+        if (prefersDarkScheme.matches) {
+            document.body.classList.add('dark-theme');
+            updateProfileImage(true);
+        }
+
+        // อัปเดตเมื่อระบบเปลี่ยนธีม
+        prefersDarkScheme.addEventListener('change', (e) => {
+            const isDark = e.matches;
+            if (isDark) {
+                document.body.classList.add('dark-theme');
+            } else {
+                document.body.classList.remove('dark-theme');
+            }
+            updateProfileImage(isDark);
+        });
+
+        // ปุ่มสำหรับเปลี่ยนธีมด้วยตัวเอง
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const isDark = document.body.classList.contains('dark-theme');
+            updateProfileImage(isDark);
+        });
+    </script>
 </body>
 </html>

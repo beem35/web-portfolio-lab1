@@ -1,315 +1,244 @@
-/* ==========================================================================
-   1. CSS Reset & Base
-   ========================================================================== */
-* {
+/* 2000s Retro Style - Mobile First */
+body {
+    font-family: Tahoma, sans-serif;
+    color: #000000;
+    background-color: #c0c0c0; /* Classic Windows gray */
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
+body.dark-theme {
+    color: #ffffff;
+    background-color: #000000; /* Dark background */
 }
 
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: #333;
-    background-color: #f8f9fa;
-}
-
-/* ==========================================================================
-   2. Typography
-   ========================================================================== */
-h1, h2, h3 {
-    margin-bottom: 1rem;
-    color: #2c3e50;
-}
-
-h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-}
-
-h2 {
-    font-size: 2rem;
-    border-bottom: 3px solid #3498db;
-    padding-bottom: 0.5rem;
-    margin-bottom: 1.5rem;
-    transition: color 0.3s ease;
-}
-
-h3 {
-    font-size: 1.3rem;
-    color: #34495e;
-}
-
-p {
-    margin-bottom: 1rem;
-    font-size: 1.1rem;
-}
-
-/* Links */
-a {
-    color: #3498db;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-a:hover {
-    color: #2980b9;
-    text-decoration: underline;
-}
-
-/* ==========================================================================
-   3. Header & Navigation
-   ========================================================================== */
+/* Base (Mobile) Styles */
 header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-image: url('images/ps1_bg_w.png');
+    background-size: cover;
+    background-position: center;
     color: white;
-    padding: 3rem 0;
+    padding: 20px 10px; /* smaller padding for mobile */
     text-align: center;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-bottom: 3px solid #ffffff;
+    position: relative;
+    text-shadow: 2px 2px 0px #000;
+}
+
+body.dark-theme header {
+    background-image: url('images/ps1_bg_b.png');
+    border-bottom: 3px solid #555555;
 }
 
 header h1 {
-    color: white;
-    margin-bottom: 2rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-size: 1.5rem;
+    margin-top: 30px; /* space for the toggle button */
+}
+
+#theme-toggle {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-family: Tahoma, sans-serif;
+    font-size: 12px; /* smaller font for mobile */
+    padding: 5px 10px;
+    background-color: #c0c0c0;
+    border: 2px solid;
+    border-color: #ffffff #808080 #808080 #ffffff;
+    cursor: pointer;
+    color: #000;
+}
+
+#theme-toggle:active {
+    border-color: #808080 #ffffff #ffffff #808080;
+}
+
+body.dark-theme #theme-toggle {
+    background-color: #555;
+    color: #fff;
+    border-color: #888 #222 #222 #888;
 }
 
 nav {
-    margin-top: 2rem;
+    margin-top: 15px;
+    background-color: #000080; /* Classic blue bar */
+    padding: 10px;
+    border: 2px solid;
+    border-color: #ffffff #808080 #808080 #ffffff;
+    display: flex;
+    flex-direction: column; /* Stack vertically on mobile */
+    gap: 5px;
+}
+
+body.dark-theme nav {
+    background-color: #000040;
 }
 
 nav a {
-    color: white;
+    color: #ffffff;
     text-decoration: none;
-    margin: 0 1rem;
-    padding: 0.5rem 1.5rem;
-    border: 2px solid white;
-    border-radius: 25px;
-    transition: all 0.3s ease;
-    display: inline-block;
-    margin-bottom: 0.5rem;
+    font-weight: bold;
+    font-size: 14px;
+    display: block;
+    padding: 5px;
+    border: 1px dashed transparent;
 }
 
 nav a:hover {
-    background-color: white;
-    color: #667eea;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    text-decoration: none;
+    text-decoration: underline;
+    color: #ffff00;
+    border: 1px dashed #ffffff; /* Retro focus effect */
 }
 
-/* ==========================================================================
-   4. Main Content Layout
-   ========================================================================== */
 main {
-    max-width: 1000px;
-    margin: 3rem auto;
-    padding: 0 2rem;
+    width: 90%;
+    margin: 15px auto;
+    background-color: #ffffff;
+    border: 2px solid;
+    border-color: #ffffff #808080 #808080 #ffffff;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+body.dark-theme main {
+    background-color: #1a1a1a;
+    border-color: #555 #111 #111 #555;
 }
 
 section {
-    background: white;
-    margin-bottom: 3rem;
-    padding: 2.5rem;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px inset;
+    border-color: #808080 #ffffff #ffffff #808080;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #e0e0e0;
+    position: relative;
+    box-sizing: border-box;
 }
 
-section:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+body.dark-theme section {
+    background-color: #2a2a2a;
+    border-color: #555 #111 #111 #555;
 }
 
-section:hover h2 {
-    color: #3498db;
+h1, h2, h3 {
+    margin-top: 0;
 }
 
-/* ==========================================================================
-   5. Components & Specific Sections
-   ========================================================================== */
-/* Profile Image */
-#about img {
-    border-radius: 50%;
-    border: 5px solid #3498db;
-    margin-bottom: 1.5rem;
+h2 {
+    border-bottom: 2px solid #808080;
+    padding-bottom: 5px;
+    color: #000080;
+    font-size: 1.2rem;
+}
+
+body.dark-theme h2 {
+    color: #add8e6;
+    border-bottom: 2px solid #555;
+}
+
+.section-icon {
+    float: right;
+    width: 48px; /* smaller for mobile */
+    height: 48px;
+    border: 2px outset #ffffff;
+    background-color: #fff;
+    margin-left: 10px;
+}
+
+body.dark-theme .section-icon {
+    border: 2px outset #888;
+    background-color: #444;
+}
+
+/* Image inside about section */
+#about img[alt="รูปโปรไฟล์ของฉัน"] {
     display: block;
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0 auto 15px auto;
+    float: none !important;
 }
 
-/* Lists */
-ul, ol {
-    margin-left: 2rem;
-    margin-bottom: 1rem;
+a {
+    color: #0000ff;
 }
 
-li {
-    margin-bottom: 0.5rem;
-    font-size: 1.05rem;
+a:hover {
+    color: #ff0000;
 }
 
-li strong {
-    color: #2c3e50;
+body.dark-theme a {
+    color: #55aaff;
 }
 
-/* Color Variations for Sections */
-#about {
-    border-left: 5px solid #27ae60;
+body.dark-theme a:hover {
+    color: #ff5555;
 }
 
-#education {
-    border-left: 5px solid #e74c3c;
-}
-
-#hobbies {
-    border-left: 5px solid #f39c12;
-}
-
-#contact {
-    border-left: 5px solid #9b59b6;
-}
-
-/* ==========================================================================
-   6. Footer
-   ========================================================================== */
 footer {
     text-align: center;
-    padding: 2rem 0;
-    background-color: #2c3e50;
-    color: #ecf0f1;
-    margin-top: 2rem;
-    box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    border-top: 2px solid #808080;
+    margin-top: 20px;
+    font-size: 12px;
 }
 
-footer p {
-    margin: 0;
-    font-size: 1rem;
-}
-
-/* ==========================================================================
-   7. Responsive Web Design (RWD) & Media Queries
-   ========================================================================== */
-
-/* Responsive Images */
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-/* Flexible Container */
-main {
-    max-width: 1000px;
-    margin: 3rem auto;
-    padding: 0 1rem; /* ลด padding บนมือถือ */
-} 
-
-/* Tablet Styles (768px and down) */
-@media (max-width: 768px) {
-    /* Header adjustments */
+/* Tablet & Desktop Styles (min-width: 768px) */
+@media (min-width: 768px) {
     header {
-        padding: 2rem 0;
+        padding: 40px 20px;
     }
-    
+
     header h1 {
         font-size: 2rem;
+        margin-top: 0;
     }
-    
-    /* Navigation adjustments */
+
+    #theme-toggle {
+        font-size: 14px;
+    }
+
+    nav {
+        flex-direction: row; /* Horizontal on desktop */
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
     nav a {
-        margin: 0.25rem;
-        padding: 0.4rem 1rem;
-        font-size: 0.9rem;
+        font-size: 16px;
+        margin: 0 15px;
+        display: inline-block;
+        padding: 0;
+        border: none;
     }
-    
-    /* Main content adjustments */
+
+    nav a:hover {
+        border: none;
+    }
+
     main {
-        margin: 2rem auto;
-        padding: 0 1rem;
+        width: 80%;
+        max-width: 1000px;
+        margin: 20px auto;
+        padding: 20px;
     }
-    
+
     section {
-        padding: 1.5rem;
-        margin-bottom: 2rem;
+        padding: 20px;
+        margin-bottom: 20px;
     }
-    
+
     h2 {
         font-size: 1.5rem;
     }
-    
-    /* Profile image */
-    #about img {
-        width: 150px;
-    }
-}
 
-/* Mobile Styles (480px and down) */
-@media (max-width: 480px) {
-    /* Header adjustments */
-    header {
-        padding: 1.5rem 0;
+    .section-icon {
+        width: 64px;
+        height: 64px;
     }
-    
-    header h1 {
-        font-size: 1.8rem;
-        margin-bottom: 1rem;
-    }
-    
-    /* Navigation - Stack vertically */
-    nav {
-        margin-top: 1rem;
-    }
-    
-    nav a {
-        display: block;
-        margin: 0.5rem auto;
-        max-width: 200px;
-        text-align: center;
-    }
-    
-    /* Main content */
-    main {
-        margin: 1rem auto;
-        padding: 0 0.5rem;
-    }
-    
-    section {
-        padding: 1rem;
-        margin-bottom: 1.5rem;
-    }
-    
-    h1 {
-        font-size: 1.8rem;
-    }
-    
-    h2 {
-        font-size: 1.3rem;
-    }
-    
-    h3 {
-        font-size: 1.1rem;
-    }
-    
-    p, li {
-        font-size: 1rem;
-    }
-    
-    /* Profile image */
-    #about img {
-        width: 120px;
-    }
-    
-    /* Lists - reduce margin */
-    ul, ol {
-        margin-left: 1rem;
-    }
-    
-    /* Footer */
-    footer {
-        padding: 1.5rem 1rem;
+
+    /* Image inside about section */
+    #about img[alt="รูปโปรไฟล์ของฉัน"] {
+        float: left !important;
+        margin: 0 15px 10px 0;
     }
 }
